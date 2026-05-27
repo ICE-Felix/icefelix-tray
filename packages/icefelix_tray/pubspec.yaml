@@ -32,7 +32,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.4
-  pigeon: ^26.0.0
+  pigeon: ^22.0.0
 
 # flutter.plugin.platforms will be populated in W2 (macos), W3 (windows), W4 (linux).
 # No platform declarations yet — this is intentional at the skeleton stage.

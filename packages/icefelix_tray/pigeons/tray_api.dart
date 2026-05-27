@@ -2,13 +2,17 @@
 //
 // Pigeon schema for icefelix_tray. Generated bindings (each week adds its own):
 // - W1: lib/src/messages.g.dart       (Dart bindings)
-// - W2: macos/Classes/Messages.g.swift (Swift bindings)
-// - W3: windows/messages.g.{h,cpp}    (C++ bindings)
-// - W4: linux/messages.g.{h,cc}       (C bindings)
+// - W2: macos/Classes/Messages.g.swift (Swift bindings — added W2)
+// - W3: windows/messages.g.{h,cpp}    (added W3)
+// - W4: linux/messages.g.{h,cc}       (added W4)
 //
 // Naming: wire-level types use `Raw` suffix to distinguish from public Dart
-// domain types (TraySnapshot, TrayMenu, MenuItem). Pigeon v22 forbids the
-// `Pigeon` prefix on classes and enums.
+// domain types (TraySnapshot, TrayMenu, MenuItem).
+//
+// Note: MenuItem tree is wire-encoded as a FLAT list with childrenIds string
+// references instead of nested MenuItemRaw fields. This is to avoid a
+// pigeon code-generator bug with self-referential types. The Dart and native
+// sides both reconstruct the tree using `id` lookups.
 
 import 'package:pigeon/pigeon.dart';
 
@@ -16,8 +20,6 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
     dartOptions: DartOptions(),
-    // swiftOut + cppOut + gobjectOut paths will be uncommented in W2/W3/W4
-    // once their respective directories exist.
     dartPackageName: 'icefelix_tray',
   ),
 )
@@ -33,6 +35,8 @@ class OffsetRaw {
 /// Menu item types (matches MenuItem variants in lib/src/tray_menu.dart).
 enum MenuItemTypeRaw { label, separator, submenu, checkbox }
 
+/// A single menu item on the wire. Children of a submenu are referenced
+/// by string IDs into the same `allItems` list (avoids self-recursive types).
 class MenuItemRaw {
   MenuItemRaw({
     required this.id,
@@ -41,24 +45,27 @@ class MenuItemRaw {
     this.iconPath,
     required this.enabled,
     required this.checked,
-    required this.children,
+    required this.childrenIds,
   });
   String id;
   MenuItemTypeRaw type;
   // Null for separators.
   String? label;
-  // Null = no icon. macOS PNG, Windows .ico/.bmp, Linux PNG bytes.
+  // Null = no icon.
   String? iconPath;
   bool enabled;
   // Only meaningful when type == checkbox.
   bool checked;
-  // Only non-empty when type == submenu.
-  List<MenuItemRaw> children;
+  // IDs of children (only non-empty when type == submenu).
+  List<String> childrenIds;
 }
 
 class TrayMenuRaw {
-  TrayMenuRaw({required this.items});
-  List<MenuItemRaw> items;
+  TrayMenuRaw({required this.allItems, required this.rootIds});
+  /// Flat list of every item in the menu tree (including nested ones).
+  List<MenuItemRaw> allItems;
+  /// Ordered top-level item IDs (root of the menu tree).
+  List<String> rootIds;
 }
 
 class TraySnapshotRaw {
@@ -78,7 +85,7 @@ class TraySnapshotRaw {
 
 @HostApi()
 abstract class TrayHostApi {
-  /// Returns assigned platform-side icon ID (echoes the Dart `id` for stability).
+  /// Returns assigned platform-side icon ID (echoes the Dart `id`).
   String createIcon(String id);
 
   void setIcon(String iconId, String? logicalPath);
@@ -93,11 +100,8 @@ abstract class TrayHostApi {
 
 @FlutterApi()
 abstract class TrayFlutterApi {
-  /// Called when the user clicks the tray icon. Position is screen coords.
   void onLeftClick(String iconId, OffsetRaw position);
   void onRightClick(String iconId, OffsetRaw position);
   void onDoubleClick(String iconId, OffsetRaw position);
-
-  /// Called when the user activates a menu item.
   void onMenuItemActivated(String iconId, String menuItemId);
 }
