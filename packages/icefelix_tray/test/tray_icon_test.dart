@@ -136,7 +136,9 @@ void main() {
           MenuItem.label('file2', id: 'f2'),
         ]),
       ]));
-      final captured = verify(() => host.setMenu('main', captureAny())).captured.last as TrayMenuRaw;
+      final captured = verify(() => host.setMenu('main', captureAny()))
+          .captured
+          .last as TrayMenuRaw;
       expect(captured.rootIds, ['open-cmd', 'recent']);
       expect(captured.allItems.map((i) => i.id).toList(),
           containsAll(['open-cmd', 'recent', 'f1', 'f2']));

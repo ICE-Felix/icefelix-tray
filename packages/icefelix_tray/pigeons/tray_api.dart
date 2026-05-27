@@ -62,8 +62,10 @@ class MenuItemRaw {
 
 class TrayMenuRaw {
   TrayMenuRaw({required this.allItems, required this.rootIds});
+
   /// Flat list of every item in the menu tree (including nested ones).
   List<MenuItemRaw> allItems;
+
   /// Ordered top-level item IDs (root of the menu tree).
   List<String> rootIds;
 }
