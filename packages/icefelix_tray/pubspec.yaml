@@ -1,0 +1,42 @@
+name: icefelix_tray
+description: >-
+  Cross-platform system tray icons and native context menus for Flutter desktop.
+  macOS, Windows, and Linux in one package.
+version: 0.1.0-dev.1
+repository: https://github.com/ICE-Felix/icefelix-tray
+issue_tracker: https://github.com/ICE-Felix/icefelix-tray/issues
+homepage: https://icefelix.com/packages/tray
+documentation: https://pub.dev/documentation/icefelix_tray/latest/
+
+topics: [tray, status-bar, menu, desktop, platform-integration]
+
+funding:
+  - https://icefelix.com/sponsor
+  - https://github.com/sponsors/alexbordei
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.15.0
+  image: ^4.3.0
+  yaml: ^3.1.2
+  path: ^1.9.0
+  plugin_platform_interface: ^2.1.8
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  pigeon: ^22.0.0
+
+# flutter.plugin.platforms will be populated in W2 (macos), W3 (windows), W4 (linux).
+# No platform declarations yet — this is intentional at the skeleton stage.
+
+# CLI entry point — used by `dart run icefelix_tray`
+executables:
+  icefelix_tray: icefelix_tray
