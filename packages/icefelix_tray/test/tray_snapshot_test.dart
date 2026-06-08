@@ -1,7 +1,6 @@
 // Copyright 2026 icefelix.com. BSD-3-Clause.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:icefelix_tray/src/tray_menu.dart';
 import 'package:icefelix_tray/src/tray_snapshot.dart';
 
 void main() {

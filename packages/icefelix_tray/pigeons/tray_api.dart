@@ -2,7 +2,7 @@
 //
 // Pigeon schema for icefelix_tray. Generated bindings (each week adds its own):
 // - W1: lib/src/messages.g.dart       (Dart bindings)
-// - W2: macos/Classes/Messages.g.swift (Swift bindings — added W2)
+// - W2: macos/icefelix_tray/Sources/icefelix_tray/Messages.g.swift (Swift bindings — added W2)
 // - W3: windows/messages.g.{h,cpp}    (added W3)
 // - W4: linux/messages.g.{h,cc}       (added W4)
 //
@@ -20,6 +20,8 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
     dartOptions: DartOptions(),
+    swiftOut: 'macos/icefelix_tray/Sources/icefelix_tray/Messages.g.swift',
+    swiftOptions: SwiftOptions(),
     dartPackageName: 'icefelix_tray',
   ),
 )
